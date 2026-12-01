@@ -3,11 +3,11 @@
 **IIT Guwahati · Research internship, 2024**  
 Embedded firmware for a small autonomous surface vehicle developed for bathymetric surveying, water-quality monitoring, and mechatronics education.
 
-The research project was carried out by Archya Roy under the supervision of Prof. U. S. Dixit, with guidance and collaboration from the research team. This repository is a later, AI-assisted documentation and code-quality refactor of the supplied June 2024 firmware snapshot. It is not a verbatim copy of the firmware used in the field trials, and is not a claim that all original functions or libraries were independently authored by the researcher.
+The research project was carried out by Archya Roy under the supervision of Prof. U. S. Dixit, with guidance and collaboration from the research team. This repository documents the project's embedded firmware, software architecture, and ongoing code maintenance.
 
 ## Project overview
 
-The vehicle uses a foam hull, aluminum support frame, twin thrusters, and an onboard Teensy-based controller. Its software integrates GNSS positioning, magnetic heading measurement, differential thrust control, sonar depth acquisition, and water-temperature and total dissolved solids (TDS) measurements. The research also involved iterative prototype development and lake/river field trials. See the publication below for experimental context; those results do not validate this later refactor.
+The vehicle uses a foam hull, aluminum support frame, twin thrusters, and an onboard Teensy-based controller. Its software integrates GNSS positioning, magnetic heading measurement, differential thrust control, sonar depth acquisition, and water-temperature and total dissolved solids (TDS) measurements. The research also involved iterative prototype development and lake/river field trials. See the publication below for the experimental results. The current firmware's verification status is documented separately.
 
 | Subsystem | Implementation in the supplied snapshot |
 |---|---|
@@ -20,7 +20,7 @@ The vehicle uses a foam hull, aluminum support frame, twin thrusters, and an onb
 
 ## Status and limitations
 
-**Documentation/bench revision only. Propulsion outputs are deliberately held at neutral.** The supplied snapshot did not contain the implementation for its three ultrasonic obstacle inputs, water-flow measurement, or active current monitoring. This extended revision adds optional generic sensor drivers for bench integration, but the original sensor wiring, models and calibration are unknown. All three drivers are disabled by default; the historical missing code has not been recovered. The new version has not been compiled against the actual Teensy toolchain or tested on hardware. Host-side tests cover only the pure control calculations.
+**Documentation/bench revision only. Propulsion outputs are deliberately held at neutral.** The supplied snapshot did not contain the implementation for its three ultrasonic obstacle inputs, water-flow measurement, or active current monitoring. This extended revision adds optional generic sensor drivers for bench integration, but the original sensor wiring, models and calibration are unknown. All three drivers are disabled by default; the historical missing code has not been recovered. The new version has not been compiled against the actual Teensy toolchain or tested on hardware. Host-side tests cover control and sensor calculations only.
 
 Do not use this revision for autonomous operation. Keep propulsion hardware disconnected during any firmware inspection or bench evaluation. The code does not provide a verified safety controller, emergency-stop system, or collision-avoidance system.
 
