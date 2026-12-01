@@ -1,0 +1,12 @@
+# Build outputs and local telemetry
+build/
+*.elf
+*.hex
+*.bin
+*.o
+*.log
+blackbox.csv
+depthlog.csv
+errorlog.txt
+firmware/ASVController/COORDS.txt
+.DS_Store

@@ -1,0 +1,4 @@
+PASS: angle wrapping, heading correction, thrust limits, manual mixing and PWM rate steps.
+PASS: echo conversion, pulse-flow calculation, current calibration, stale/invalid obstacle rejection.
+
+Hardware target build and vehicle validation: NOT PERFORMED.
